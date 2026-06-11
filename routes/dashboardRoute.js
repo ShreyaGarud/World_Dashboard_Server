@@ -1,194 +1,65 @@
-//1. to get the total world population
-const getTotalPopulation = (req, res) => {
-    try {
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+const express = require('express')
+const dashboardController = require('../controllers/dashboardController')
 
-// 2. to get top 10 most populated country
-const gettopMostPopulatedCountry = (req, res) => {
-    try {
+const router = express.Router()
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getTotalPopulation', dashboardController.getTotalPopulation)
+// http://localhost:5003/dashboard/getTotalPopulation
 
-// 3. to get thr top 10 least populated countries
-const gettopLeastPopulatedCountry = (req, res) => {
-    try {
+router.get('/getTopMostPopulatedCountry', dashboardController.getTopMostPopulatedCountry)
+// http://localhost:5003/dashboard/getTopMostPopulatedCountry
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getTopLeastPopulatedCountry', dashboardController.getTopLeastPopulatedCountry)
+// http://localhost:5003/dashboard/getTopLeastPopulatedCountry
 
-// 4. to get total number of countries in the database
-const getTotalNumberOfCountries = (req, res) => {
-    try {
+router.get('/getTotalNumberOfCountries', dashboardController.getTotalNumberOfCountries)
+// http://localhost:5003/dashboard/getTotalNumberOfCountries
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
+router.get('/getAvgPopulationOfAllCountries', dashboardController.getAvgPopulationOfAllCountries)
+// http://localhost:5003/dashboard/getAvgPopulationOfAllCountries
 
-}
+router.get('/getTotalPopulationByContinent', dashboardController.getTotalPopulationByContinent)
+// http://localhost:5003/dashboard/getTotalPopulationByContinent
 
-// 5.to get the averegage population of all countries
-const getAvgPopulationOfAllCountries = (req, res) => {
-    try {
+router.get('/getCountriesWithPopulationGreaterThanx', dashboardController.getCountriesWithPopulationGreaterThanx)
+// http://localhost:5004/dashboard/getCountriesWithPopulationGreaterThanx?x=1000000
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getCountriesWithPopulationLessThanx', dashboardController.getCountriesWithPopulationLessThanx)
+// http://localhost:5004/dashboard/getCountriesWithPopulationLessThanx?x=100000000
 
-// 6. to get the total population by continent
-const getTotalPopulationByContinent = (req, res) => {
-    try {
+router.get('/getPopulationOfSepCountry', dashboardController.getPopulationOfSepCountry)
+// http://localhost:5004/dashboard/getPopulationOfSepCountry?countryName=India
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getOfficialLangSpokenCountry', dashboardController.getOfficialLangSpokenCountry)
+// http://localhost:5004/dashboard/getOfficialLangSpokenCountry?countryName=India
 
-// 7. to get countries with a population grater than a specified value (repalce X with a number)
-const getCountriesWithPopulationGreaterThanx = (req, res) => {
-    try {
+router.get('/getTotalNoOfLangSpokenWorldwide', dashboardController.getTotalNoOfLangSpokenWorldwide)
+// http://localhost:5004/dashboard/getTotalNoOfLangSpokenWorldwide
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getTopMostSpokenLangWordwide', dashboardController.getTopMostSpokenLangWordwide)
+// http://localhost:5004/dashboard/getTopMostSpokenLangWordwide
 
-// 8. to get countries with a population less than a specified value (repalce X with a number)
-const getCountriesWithPopulationLessThanx = (req, res) => {
-    try {
+router.get('/getCountriesGDPPerCapita', dashboardController.getCountriesGDPPerCapita)
+// http://localhost:5004/dashboard/getCountriesGDPPerCapita
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getAveLifeOfAllCountries', dashboardController.getAveLifeOfAllCountries)
+// http://localhost:5004/dashboard/getAveLifeOfAllCountries
 
-// 9. to get the population of a specific country (repalce 'CountryName' with actul name)
-const getPopulationOfSepCountry = (req, res) => {
-    try {
+router.get('/getCounteriesHighestLifeExpectancy', dashboardController.getCounteriesHighestLifeExpectancy)
+// http://localhost:5004/dashboard/getCounteriesHighestLifeExpectancy
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getCountriesLowestLifeExpectancy', dashboardController.getCountriesLowestLifeExpectancy)
+// http://localhost:5004/dashboard/getCountriesLowestLifeExpectancy
 
-// 10. to get the official languges spoken in a country (replace 'CountryName' with actul name)
-const getOfficialLangSpokenCountry = (req, res) => {
-    try {
+router.get('/getInfoAboutSpecificCity/:cityName', dashboardController.getInfoAboutSpecificCity)
+// http://localhost:5004/dashboard/getInfoAboutSpecificCity/Dubai
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+router.get('/getLargestCitiesByPopulation', dashboardController.getLargestCitiesByPopulation)
+// http://localhost:5004/dashboard/getLargestCitiesByPopulation
 
-// 11. to get the total number of languages spoken worldwide
-const getTotalNoOfLangSpokenWorldwide = (req, res) => {
-    try {
+router.get('/getTotalNoOfCitiesInDatabase', dashboardController.getTotalNoOfCitiesInDatabase)
+// http://localhost:5004/dashboard/getTotalNoOfCitiesInDatabase
 
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
+module.exports = router
 
-// 12. to get the top 10 most spoken languages worldwide
-const getTopMostSpokenLangWordwide = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-// 13. to get countries and their respective GDP per capita (if GDP is stored in GNP field)
-const getCountriesGDPPerCapita = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-// 14. to get the average life expectancy of all countries
-const getAveLifeOfAllCountries = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-//  15. to get the countries with the highest life expectancy
-const getCounteriesHighestLifeExpectancy = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-// 16. to get the countries with the lowest life expectancy
-const getCountriesLowestLifeExpectancy = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-// 17. to get information about a specific city (replace 'CityName' with actul name)
-const getInfoAboutSpecificCity = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-// 18. to get the largest cities by population
-const getLargestCitiesByPopulation = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-// 19. to get the total number of cities in the database
-const getTotalNoOfCitiesInDatabase = (req, res) => {
-    try {
-
-    } catch (error) {
-        res.status(500).send({ msg: "Server Error" })
-    }
-}
-
-
-module.exports = {
-    getTotalPopulation,
-    gettopMostPopulatedCountry,
-    gettopLeastPopulatedCountry,
-    getTotalNumberOfCountries,
-    getAvgPopulationOfAllCountries,
-    getTotalPopulationByContinent,
-    getCountriesWithPopulationGreaterThanx,
-    getCountriesWithPopulationLessThanx,
-    getPopulationOfSepCountry,
-    getOfficialLangSpokenCountry,
-    getTotalNoOfLangSpokenWorldwide,
-    getTopMostSpokenLangWordwide,
-    getCountriesGDPPerCapita,
-    getAveLifeOfAllCountries,
-    getCounteriesHighestLifeExpectancy,
-    getCountriesLowestLifeExpectancy,
-    getInfoAboutSpecificCity,
-    getLargestCitiesByPopulation,
-    getTotalNoOfCitiesInDatabase
-}
