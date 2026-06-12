@@ -5,22 +5,22 @@ const dashboardController = require('../controllers/dashboardController')
 const router = express.Router()
 
 router.get('/getTotalPopulation', dashboardController.getTotalPopulation)
-// http://localhost:5003/dashboard/getTotalPopulation
+// http://localhost:5004/dashboard/getTotalPopulation
 
 router.get('/getTopMostPopulatedCountry', dashboardController.getTopMostPopulatedCountry)
-// http://localhost:5003/dashboard/getTopMostPopulatedCountry
+// http://localhost:5004/dashboard/getTopMostPopulatedCountry
 
 router.get('/getTopLeastPopulatedCountry', dashboardController.getTopLeastPopulatedCountry)
-// http://localhost:5003/dashboard/getTopLeastPopulatedCountry
+// http://localhost:5004/dashboard/getTopLeastPopulatedCountry
 
 router.get('/getTotalNumberOfCountries', dashboardController.getTotalNumberOfCountries)
-// http://localhost:5003/dashboard/getTotalNumberOfCountries
+// http://localhost:5004/dashboard/getTotalNumberOfCountries
 
 router.get('/getAvgPopulationOfAllCountries', dashboardController.getAvgPopulationOfAllCountries)
-// http://localhost:5003/dashboard/getAvgPopulationOfAllCountries
+// http://localhost:5004/dashboard/getAvgPopulationOfAllCountries
 
 router.get('/getTotalPopulationByContinent', dashboardController.getTotalPopulationByContinent)
-// http://localhost:5003/dashboard/getTotalPopulationByContinent
+// http://localhost:5004/dashboard/getTotalPopulationByContinent
 
 router.get('/getCountriesWithPopulationGreaterThanx', dashboardController.getCountriesWithPopulationGreaterThanx)
 // http://localhost:5004/dashboard/getCountriesWithPopulationGreaterThanx?x=1000000
